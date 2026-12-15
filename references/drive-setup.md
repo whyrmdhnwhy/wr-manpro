@@ -23,7 +23,16 @@ The estimate stays a separate file in `03_ESTIMATE` because unit price analysis 
 Build the same workbook as `.xlsx` with identical tabs, then tell the user to upload it to Drive with "Convert uploads to Google Docs editor format" turned on. Provide the folder tree as a list they can create.
 
 ### Building from .xlsx
-A workbook built in `.xlsx` and converted on upload keeps formulas, data validation and conditional formatting. Charts usually convert but may need restyling. After conversion, check that dropdowns still read from `Lists`.
+`tools/build_project_control.py` builds the full workbook as `.xlsx` (run with `--sample` to fill test data and check the formulas). When the `.xlsx` is uploaded and converted to Google Sheets, tested behavior is:
+
+| Survives conversion | Must be re-applied in Sheets after upload |
+|---|---|
+| Tabs, formulas, number formats, fills, frozen headers, bar chart | Dropdowns that read from `Lists` (range-based validation is dropped) |
+| | Status color rules (convert as number rules; re-add as "text is exactly" GREEN, AMBER, RED) |
+| | S-curve line chart series (only the axis converts) |
+| | Sheet protection |
+
+With the Google Sheets tools available, re-apply these through a batch update right after upload, then read back one cell per dropdown to confirm. Formulas convert to the spreadsheet locale automatically (for example `,` becomes `;`).
 
 ## Roles and protection
 

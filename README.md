@@ -20,6 +20,8 @@ wr-manpro/
 │  ├─ registers.md         columns, dropdowns, formulas for every tab
 │  ├─ dashboard.md         dashboard metrics and thresholds
 │  └─ drive-setup.md       Google Drive setup, roles, protection
+├─ tools/
+│  └─ build_project_control.py   builds the Project Control workbook (.xlsx)
 ├─ layers/
 │  ├─ _TEMPLATE.md         skeleton for a new discipline layer
 │  └─ hvac.md              HVAC layer
